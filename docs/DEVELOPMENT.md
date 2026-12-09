@@ -9,7 +9,7 @@
 1. Install dependencies: `npm install`.
 2. Copy `.env.example` to `.env.local`.
 3. Set the Supabase project URL and anon/publishable key, and set `NEXT_PUBLIC_SITE_URL` to the app origin.
-4. Apply all three SQL migrations in `supabase/migrations/` in filename order using the Supabase CLI or SQL editor.
+4. Apply all four SQL migrations in `supabase/migrations/` in filename order using the Supabase CLI or SQL editor.
 5. In Supabase Authentication URL Configuration, add the app origin to the allowed redirect URLs (for local development: `http://localhost:3000/auth/callback`).
 6. Start the app with `npm run dev`.
 
@@ -22,6 +22,7 @@
 - Typed links between thoughts, including supports, challenges, refines, derives-from, related-to, and duplicates.
 - Atomic evidence creation and attachment through a database function.
 - Row Level Security and database constraints for user-owned records.
+- Append-only revision and activity history; authenticated clients cannot fabricate or rewrite history rows.
 
 Evidence and connection workflows are implemented in the UI. They still require integration testing against a configured Supabase project.
 
