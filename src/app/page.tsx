@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const principles = [
   { number: "01", title: "Capture the thought", description: "Start with an idea, question, observation, or decision. Structure can come later." },
   { number: "02", title: "Keep what changed", description: "Revisions preserve earlier thinking instead of silently overwriting it." },
@@ -9,7 +11,7 @@ export default function HomePage() {
     <main className="shell">
       <header className="topbar">
         <a className="wordmark" href="/" aria-label="Continuum home">continuum<span>.</span></a>
-        <span className="topbar-note">PRIVATE KNOWLEDGE SPACE</span>
+        <Link className="text-button" href="/login">Sign in</Link>
       </header>
 
       <section className="hero">
@@ -19,6 +21,9 @@ export default function HomePage() {
           Ideas change. Evidence accumulates. Perspectives shift.
           Continuum helps you keep the history, not just the latest version.
         </p>
+        <div className="hero-actions">
+          <Link className="primary-link" href="/login">Enter Continuum <span>→</span></Link>
+        </div>
         <div className="hero-rule" />
         <div className="workspace-preview">
           <div className="preview-heading">
@@ -31,8 +36,8 @@ export default function HomePage() {
           <div className="empty-state">
             <div className="empty-mark">∿</div>
             <h3>Your timeline starts with a thought.</h3>
-            <p>The first version is being built around a simple workflow: capture an idea, revise it, and understand what changed.</p>
-            <span className="status-note"><i /> FOUNDATION IN PROGRESS</span>
+            <p>Capture an idea, revise it, and understand what changed. Your history stays attached to the thought.</p>
+            <span className="status-note"><i /> PRIVATE ALPHA FOUNDATION</span>
           </div>
         </div>
       </section>
