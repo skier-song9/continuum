@@ -75,7 +75,7 @@ export default async function ThoughtsPage({ searchParams }: ThoughtsPageProps) 
         <label className="filter-select" htmlFor="status-filter">
           <span className="sr-only">Filter by status</span>
           <select id="status-filter" name="status" defaultValue={status}>
-            <option value="">Active and resolved</option>
+            <option value="">All current thoughts</option>
             <option value="active">Active</option>
             <option value="on_hold">On hold</option>
             <option value="resolved">Resolved</option>
