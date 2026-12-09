@@ -193,8 +193,8 @@ begin
        '10000000-0000-4000-8000-000000000002',
        'related_to');
     raise exception 'Cross-user thought connection unexpectedly succeeded';
-  exception when foreign_key_violation then
-    null;
+  exception when raise_exception then
+    if sqlerrm <> 'Both thoughts must belong to the same user' then raise; end if;
   end;
 
   -- The evidence RPC must roll back its evidence row if the thought belongs
@@ -210,8 +210,8 @@ begin
       'Must roll back'
     );
     raise exception 'Cross-user evidence association unexpectedly succeeded';
-  exception when foreign_key_violation then
-    null;
+  exception when raise_exception then
+    if sqlerrm <> 'Thought and evidence must belong to the same user' then raise; end if;
   end;
 
   select count(*) into orphan_count
