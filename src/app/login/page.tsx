@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { sendMagicLink } from "@/app/auth-actions";
 
 type LoginPageProps = {
@@ -9,7 +10,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <main className="auth-shell">
-      <a className="wordmark" href="/">continuum<span>.</span></a>
+      <Link className="wordmark" href="/">continuum<span>.</span></Link>
       <section className="auth-card">
         <p className="eyebrow">YOUR PRIVATE KNOWLEDGE SPACE</p>
         <h1 className="auth-title">Continue thinking.</h1>
