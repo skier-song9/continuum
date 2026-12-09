@@ -52,9 +52,9 @@ The first vertical slice is implemented on the `feat/app-foundation` branch:
 - Immutable revision history and an activity timeline.
 - Evidence capture with provenance and interpretation.
 - Typed links between thoughts.
-- Row Level Security and ownership constraints.
+- Row Level Security, ownership constraints, and append-only history.
 
-See [local development and validation](docs/DEVELOPMENT.md). The implementation is still in a draft PR. CI validation is in progress, and end-to-end verification requires a disposable Supabase project. Do not treat the application as production-ready until issue #6 is complete.
+The connected Supabase project has all six application migrations applied. Local development instructions are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The application remains in a draft PR until the latest CI run and local magic-link sign-in verification are complete.
 
 ## Working agreements
 
