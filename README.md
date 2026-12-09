@@ -43,9 +43,18 @@ The MVP is deliberately narrow. It will validate whether preserving the evolutio
 - [Roadmap](docs/ROADMAP.md)
 - [Competitive analysis](research/COMPETITIVE_ANALYSIS.md)
 
-## Status
+## Current implementation
 
-Project initialization. The first milestone is to validate the core interaction and data model, then implement a small end-to-end vertical slice.
+The first vertical slice is implemented on the `feat/app-foundation` branch:
+
+- Passwordless Supabase authentication.
+- Thought capture, editing, archiving, search, and filters.
+- Immutable revision history and an activity timeline.
+- Evidence capture with provenance and interpretation.
+- Typed links between thoughts.
+- Row Level Security and ownership constraints.
+
+See [local development and validation](docs/DEVELOPMENT.md). The implementation is still in a draft PR. CI validation is in progress, and end-to-end verification requires a disposable Supabase project. Do not treat the application as production-ready until issue #6 is complete.
 
 ## Working agreements
 
