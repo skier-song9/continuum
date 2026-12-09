@@ -28,7 +28,7 @@ export default async function ThoughtDetailPage({ params, searchParams }: Though
     supabase.from("thoughts").select("*").eq("id", id).single(),
     supabase.from("thought_revisions").select("id, revision_number, title, body, change_note, created_at").eq("thought_id", id).order("revision_number", { ascending: false }),
     supabase.from("timeline_events").select("id, event_type, summary, created_at").eq("thought_id", id).order("created_at", { ascending: false }),
-    supabase.from("thought_evidence").select("id, relationship, interpretation, created_at, evidence(id, description, source_title, source_url, source_type)").eq("thought_id", id).order("created_at", { ascending: false }),
+    supabase.from("thought_evidence").select("id, relationship, interpretation, created_at, evidence:evidence!thought_evidence_evidence_id_fkey(id, description, source_title, source_url, source_type)").eq("thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thought_connections").select("id, relationship, note, created_at, target:thoughts!thought_connections_target_thought_id_fkey(id, title, kind)").eq("source_thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thought_connections").select("id, relationship, note, created_at, source:thoughts!thought_connections_source_thought_id_fkey(id, title, kind)").eq("target_thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thoughts").select("id, title, kind").neq("id", id).neq("status", "archived").order("updated_at", { ascending: false }).limit(100),
