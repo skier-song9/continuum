@@ -8,11 +8,19 @@
 ## Setup
 1. Install dependencies: `npm install`.
 2. Copy `.env.example` to `.env.local`.
-3. Set the Supabase project URL and anon/publishable key.
+3. Set the Supabase project URL and anon/publishable key, and set `NEXT_PUBLIC_SITE_URL` to the app origin.
 4. Apply SQL migrations in `supabase/migrations/` using the Supabase CLI or SQL editor.
-5. Start the app with `npm run dev`.
+5. In Supabase Authentication URL Configuration, add the app origin to the allowed redirect URLs (for local development: `http://localhost:3000/auth/callback`).
+6. Start the app with `npm run dev`.
 
-The app is currently a visual foundation. Authenticated thought CRUD is the next implementation milestone; do not treat the landing page as a working data interface yet.
+## Current functionality
+- Passwordless email sign-in using Supabase Auth.
+- Create, list, view, edit, and archive thoughts.
+- Automatic immutable revision snapshots when thought content changes.
+- Revision timeline on each thought.
+- Row Level Security and database constraints for user-owned records.
+
+Evidence capture and typed thought connections are represented in the database schema but do not yet have UI workflows.
 
 ## Validation
 - `npm run lint`
