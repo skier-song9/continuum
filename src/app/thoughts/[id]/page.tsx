@@ -19,6 +19,7 @@ export default async function ThoughtDetailPage({ params, searchParams }: Though
   const [
     { data: thought, error },
     { data: revisions },
+    { data: events },
     { data: evidenceLinks },
     { data: outgoing },
     { data: incoming },
@@ -26,6 +27,7 @@ export default async function ThoughtDetailPage({ params, searchParams }: Though
   ] = await Promise.all([
     supabase.from("thoughts").select("*").eq("id", id).single(),
     supabase.from("thought_revisions").select("id, revision_number, title, body, change_note, created_at").eq("thought_id", id).order("revision_number", { ascending: false }),
+    supabase.from("timeline_events").select("id, event_type, summary, created_at").eq("thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thought_evidence").select("id, relationship, interpretation, created_at, evidence(id, description, source_title, source_url, source_type)").eq("thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thought_connections").select("id, relationship, note, created_at, target:thoughts!thought_connections_target_thought_id_fkey(id, title, kind)").eq("source_thought_id", id).order("created_at", { ascending: false }),
     supabase.from("thought_connections").select("id, relationship, note, created_at, source:thoughts!thought_connections_source_thought_id_fkey(id, title, kind)").eq("target_thought_id", id).order("created_at", { ascending: false }),
@@ -162,15 +164,35 @@ export default async function ThoughtDetailPage({ params, searchParams }: Though
           {outgoing?.map((item) => {
             const target = Array.isArray(item.target) ? item.target[0] : item.target;
             if (!target) return null;
-            return <li className="resource-item" key={item.id}><div className="resource-topline"><span className="relationship-tag">{item.relationship.replaceAll("_", " ")}</span><span className="direction-label">FROM THIS THOUGHT</span></div><h3><Link href={`/thoughts/${target.id}`}>{target.title}</Link></h3>{item.note ? <p>{item.note}</p> : null}</li>;
+            return <li className="resource-item" key={item.id}><div className="resource-topline"><span className="relationship-tag">{item.relationship.replace(/_/g, " ")}</span><span className="direction-label">FROM THIS THOUGHT</span></div><h3><Link href={`/thoughts/${target.id}`}>{target.title}</Link></h3>{item.note ? <p>{item.note}</p> : null}</li>;
           })}
           {incoming?.map((item) => {
             const source = Array.isArray(item.source) ? item.source[0] : item.source;
             if (!source) return null;
-            return <li className="resource-item" key={item.id}><div className="resource-topline"><span className="relationship-tag">{item.relationship.replaceAll("_", " ")}</span><span className="direction-label">TO THIS THOUGHT</span></div><h3><Link href={`/thoughts/${source.id}`}>{source.title}</Link></h3>{item.note ? <p>{item.note}</p> : null}</li>;
+            return <li className="resource-item" key={item.id}><div className="resource-topline"><span className="relationship-tag">{item.relationship.replace(/_/g, " ")}</span><span className="direction-label">TO THIS THOUGHT</span></div><h3><Link href={`/thoughts/${source.id}`}>{source.title}</Link></h3>{item.note ? <p>{item.note}</p> : null}</li>;
           })}
         </ul>
         {!outgoing?.length && !incoming?.length ? <p className="muted-copy">No connections yet. Link this thought to another idea to make the relationships visible.</p> : null}
+      </section>
+
+      <section className="detail-section timeline-section">
+        <div className="section-heading"><h2>Activity timeline</h2><span>{events?.length ?? 0} events</span></div>
+        {events?.length ? (
+          <ol className="timeline">
+            {events.map((event) => (
+              <li key={event.id} className="timeline-item">
+                <div className="timeline-marker" />
+                <div className="timeline-content">
+                  <div className="timeline-topline">
+                    <strong>{event.event_type.replace(/_/g, " ")}</strong>
+                    <time dateTime={event.created_at}>{new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(event.created_at))}</time>
+                  </div>
+                  <p>{event.summary || "Thought activity recorded."}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : <p className="muted-copy">Activity will appear here as this thought develops.</p>}
       </section>
 
       <section className="detail-section timeline-section">
