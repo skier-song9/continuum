@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="wordmark" href="/" aria-label="Continuum home">continuum<span>.</span></a>
+        <Link className="wordmark" href="/" aria-label="Continuum home">continuum<span>.</span></Link>
         <Link className="text-button" href="/login">Sign in</Link>
       </header>
 
