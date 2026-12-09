@@ -61,7 +61,7 @@ export default async function ThoughtDetailPage({ params, searchParams }: Though
       </section>
 
       {query.saved === "1" ? <p className="notice success" role="status">Your thought was saved. A revision was added if its content changed.</p> : null}
-      {query.evidence === "added" ? <p className="notice success" role="status">Evidence attached. Its source and relationship are now part of this thought's history.</p> : null}
+      {query.evidence === "added" ? <p className="notice success" role="status">Evidence attached. Its source and relationship are now part of this thought&apos;s history.</p> : null}
       {query.connection === "added" ? <p className="notice success" role="status">Thought connection created.</p> : null}
       {query.error ? <p className="notice error" role="alert">{messages[query.error] ?? "Something went wrong. Please try again."}</p> : null}
 
