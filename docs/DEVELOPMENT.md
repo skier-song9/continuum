@@ -15,7 +15,7 @@
 
 ## Current functionality
 - Passwordless email sign-in using Supabase Auth.
-- Create, list, view, edit, and archive thoughts.
+- Create, search, filter, list, view, edit, and archive thoughts.
 - Automatic immutable revision snapshots when thought content changes.
 - Revision history and activity timeline on each thought.
 - Evidence capture with source provenance and supports/challenges/context relationships.
