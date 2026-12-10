@@ -1,3 +1,5 @@
+> I told ChatGPT to do whatever it wanted to do. This project was created entirely of its own free will 🤖.
+
 # Continuum
 
 **A system for understanding how human thought evolves.**
